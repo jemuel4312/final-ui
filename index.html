@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>MedLink</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial;
+ background:#a58e80;
+ color:#222;
+}
+.container{display:flex;min-height:100vh}
+.sidebar{
+ width:230px;
+ background:#c1b2b0;
+ padding:20px;
+}
+.logo{
+ color:#438cc5;
+ font-size:25px;
+ font-weight:bold;
+ margin-bottom:65px;
+}
+.sidebar button{
+ display:block;
+ width:100%;
+ padding:17px 5px;
+ margin:8px 0;
+ border:0;
+ background:none;
+ text-align:left;
+ font-size:18px;
+ cursor:pointer;
+ border-radius:10px;
+}
+.sidebar button:hover,.active{background:#ddd!important}
+main{flex:1;padding:20px;min-width:0}
+h2{margin:0 0 15px}
+.page{display:none}
+.page.show{display:block}
+.panel{
+ background:#ddd;
+ border-radius:20px;
+ padding:18px;
+ margin-bottom:18px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:3fr 1.15fr;
+ gap:18px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+.card{
+ background:#eee;
+ border-radius:18px;
+ padding:15px;
+ min-height:125px;
+ box-shadow:0 5px 10px #999;
+}
+.number{font-size:32px;margin-top:20px}
+.bottom{
+ display:grid;
+ grid-template-columns:1fr 1.5fr;
+ gap:15px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:14px;
+}
+td,th{
+ padding:12px 8px;
+ text-align:left;
+ border-bottom:1px solid #bbb;
+}
+tr:hover{background:#ccc}
+input,select{
+ padding:11px;
+ border:1px solid #aaa;
+ border-radius:8px;
+ margin:5px;
+}
+.action{
+ padding:10px 15px;
+ border:0;
+ background:#a58e80;
+ border-radius:8px;
+ cursor:pointer;
+ margin:5px;
+}
+.action:hover{background:#8d776a;color:white}
+.online-user{
+ background:#c1b2b0;
+ padding:18px;
+ border-radius:15px;
+ margin:12px 0;
+ cursor:pointer;
+}
+.calendar{text-align:center}
+.calendar button{
+ border:0;
+ padding:10px;
+ margin:3px;
+ border-radius:8px;
+ cursor:pointer;
+}
+.calendar button:hover{background:#d6a0d5}
+#message{
+ background:white;
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:10px;
+ display:none;
+}
+.pie{
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ margin:15px auto;
+ background:conic-gradient(
+ #4169c1 0% 73.8%,
+ #d94d4d 73.8% 84.2%,
+ #f39b35 84.2% 98.3%,
+ #168c42 98.3% 100%
+ );
+}
+.status{font-weight:bold}
+.low{color:red}
+.good{color:green}
+
+@media(max-width:900px){
+ .sidebar{width:150px;padding:10px}
+ .layout{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .bottom{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+ <div class="logo">medlink</div>
+
+ <button onclick="showPage('Search',this)">⌕ Search</button>
+ <button class="active" onclick="showPage('Dashboard',this)">⌘📊 Dashboard</button>
+ <button onclick="showPage('Inventory',this)">🗂️ Inventory</button>
+ <button onclick="showPage('Transaction',this)">➜ Transaction</button>
+ <button onclick="showPage('Notification',this)">♧ Notification</button>
+ <button onclick="showPage('Account',this)">👤 Account</button>
+ <button onclick="showPage('Settings',this)">⚙ Settings</button>
+ <button onclick="logout()">⇥ Log out</button>
+
+</aside>
+
+<main>
+
+<div id="message"></div>
+
+<section id="Dashboard" class="page show">
+
+<h2>Dashboard</h2>
+
+<div class="layout">
+
+<div>
+
+<section class="panel">
+<h2>Home Summary Metrics</h2>
+
+<div class="cards">
+
+<div class="card">
+Total SKU's
+<div class="number">1,313</div>
+</div>
+
+<div class="card">
+Low Stock Items
+<div class="number">81%</div>
+</div>
+
+<div class="card">
+Expiring Soon
+<div class="number">34%</div>
+</div>
+
+<div class="card">
+Active Deliveries
+<div class="number">5</div>
+</div>
+
+<div class="card">
+Active Deliveries
+<div class="number">15</div>
+</div>
+
+<div class="card">
+Pending Requests
+<div class="number">0</div>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+
+<h2>Department Supply Distribution and Critical Stock</h2>
+
+<div class="bottom">
+
+<div>
+<h4>Department Supply Distribution</h4>
+
+<div class="pie"></div>
+
+<p>🔵 Surgery - 73.8%</p>
+<p>🔴 ER - 10.4%</p>
+<p>🟠 ICU - 14.1%</p>
+<p>🟢 Other - 1.7%</p>
+
+</div>
+
+<div>
+<h3>Critical Stock Table</h3>
+
+<table>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Status</th>
+</tr>
+<tr>
+<td>Gloves</td>
+<td>120</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Mask</td>
+<td>100</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Band Aid</td>
+<td>30</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Syringe</td>
+<td>16</td>
+<td>Low</td>
+</tr>
+</table>
+
+</div>
+</div>
+</section>
+</div>
+
+<div>
+
+<section class="panel calendar">
+<h3>Calendar</h3>
+<input type="date" id="calendar">
+</section>
+
+<section class="panel">
+<h2>🟢 Online</h2>
+<div class="online-user">♙ User 1</div>
+<div class="online-user">♙ User 2</div>
+<div class="online-user">♙ User 3</div>
+<div class="online-user">♙ User 4</div>
+<button class="action" onclick="notify('More online users')">More</button>
+</section>
+
+</div>
+</div>
+</section>
+
+<section id="Inventory" class="page">
+
+<h2>Inventory Management</h2>
+
+<div class="panel">
+
+<h3>Medical Supply Inventory</h3>
+
+<input id="inventorySearch" placeholder="Search item..."
+oninput="filterTable('inventorySearch','inventoryTable')">
+
+<button class="action" onclick="addItem()">+ Add Item</button>
+
+<div style="overflow-x:auto">
+
+<table id="inventoryTable">
+
+<tr>
+<th>Item ID</th>
+<th>Item Name</th>
+<th>Category</th>
+<th>Stock</th>
+<th>Expiry Date</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>ML001</td>
+<td>Surgical Gloves</td>
+<td>Medical</td>
+<td>120</td>
+<td>2027-02-12</td>
+<td>Surgery</td>
+<td class="good">Available</td>
+</tr>
+
+<tr>
+<td>ML002</td>
+<td>Surgical Mask</td>
+<td>Medical</td>
+<td>100</td>
+<td>2026-12-25</td>
+<td>ER</td>
+<td class="good">Available</td>
+</tr>
+
+<tr>
+<td>ML003</td>
+<td>Band Aid</td>
+<td>Medical</td>
+<td>30</td>
+<td>2026-12-18</td>
+<td>ER</td>
+<td class="low">Low Stock</td>
+</tr>
+
+<tr>
+<td>ML004</td>
+<td>Stethoscope</td>
+<td>Equipment</td>
+<td>28</td>
+<td>2027-04-08</td>
+<td>Medical</td>
+<td class="good">Available</td>
+</tr>
+
+<tr>
+<td>ML005</td>
+<td>Syringe</td>
+<td>Medical</td>
+<td>16</td>
+<td>2027-03-12</td>
+<td>ICU</td>
+<td class="low">Low Stock</td>
+</tr>
+
+<tr>
+<td>ML006</td>
+<td>IV Bag</td>
+<td>Medical</td>
+<td>9</td>
+<td>2027-01-11</td>
+<td>Medical</td>
+<td class="low">Low Stock</td>
+</tr>
+
+</table>
+</div>
+</div>
+
+</section>
+
+<section id="Transaction" class="page">
+
+<h2>Transaction Records</h2>
+
+<div class="panel">
+
+<h3>Supply Transactions</h3>
+
+<button class="action" onclick="addTransaction()">+ New Transaction</button>
+
+<div style="overflow-x:auto">
+<table id="transactionTable">
+
+<tr>
+<th>Transaction ID</th>
+<th>Item Name</th>
+<th>Quantity</th>
+<th>Type</th>
+<th>Date</th>
+</tr>
+
+<tr>
+<td>TR001</td>
+<td>Surgical Gloves</td>
+<td>50</td>
+<td>Incoming</td>
+<td>2026-11-20</td>
+</tr>
+
+<tr>
+<td>TR002</td>
+<td>Surgical Mask</td>
+<td>20</td>
+<td>Outgoing</td>
+<td>2026-11-21</td>
+</tr>
+
+<tr>
+<td>TR003</td>
+<td>IV Bag</td>
+<td>30</td>
+<td>Incoming</td>
+<td>2026-11-22</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+</section>
+
+<section id="Notification" class="page">
+
+<h2>Notifications</h2>
+
+<div class="panel">
+
+<h3>Inventory Alerts</h3>
+
+<div class="online-user">
+⚠ Low Stock: IV Bag has only 9 remaining.
+</div>
+
+<div class="online-user">
+⚠ Low Stock: Syringe has only 16 remaining.
+</div>
+
+<div class="online-user">
+⚠ Band Aid stock is running low.
+</div>
+
+<div class="online-user">
+📅 Surgical Mask is nearing its expiry date.
+</div>
+
+</div>
+</section>
+
+<section id="Account" class="page">
+
+<h2>Account Information</h2>
+
+<div class="panel">
+
+<h3>Administrator Profile</h3>
+
+<p>Username: Admin</p>
+<p>Role: Administrator</p>
+<p>Email: admin@medlink.com</p>
+<p>Status: 🟢 Active</p>
+
+<button class="action" onclick="notify('Edit account selected')">
+Edit Account
+</button>
+
+</div>
+</section>
+
+<section id="Settings" class="page">
+
+<h2>Settings</h2>
+
+<div class="panel">
+
+<h3>System Settings</h3>
+
+<p>
+<label>
+<input type="checkbox" checked>
+Enable Notifications
+</label>
+</p>
+
+<p>
+<label>
+<input type="checkbox" checked>
+Show Stock Alerts
+</label>
+</p>
+
+<button class="action" onclick="notify('Settings saved')">
+Save Settings
+</button>
+
+</div>
+</section>
+
+<section id="Search" class="page">
+
+<h2>Search Medical Supplies</h2>
+
+<div class="panel">
+
+<h3>Find Inventory Items</h3>
+
+<input id="mainSearch" placeholder="Enter item name..."
+oninput="searchAll()">
+
+<div id="searchResults"></div>
+
+</div>
+</section>
+
+<section id="Login" class="page">
+
+<div class="panel">
+<h2>MedLink Login</h2>
+
+<input placeholder="Username" id="username"><br>
+<input type="password" placeholder="Password" id="password"><br>
+
+<button class="action" onclick="login()">Login</button>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+function showPage(page,button){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("show");
+ });
+
+ document.getElementById(page).classList.add("show");
+
+ document.querySelectorAll(".sidebar button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ document.getElementById("message").style.display="none";
+}
+
+function notify(text){
+
+ let box=document.getElementById("message");
+
+ box.innerText=text;
+ box.style.display="block";
+}
+
+function filterTable(inputId,tableId){
+
+ let input=document.getElementById(inputId).value.toLowerCase();
+ let rows=document.querySelectorAll("#"+tableId+" tr");
+
+ rows.forEach((row,index)=>{
+  if(index===0)return;
+
+  row.style.display=
+  row.innerText.toLowerCase().includes(input)?"":"none";
+ });
+}
+
+function searchAll(){
+
+ let input=document.getElementById("mainSearch").value.toLowerCase();
+ let rows=document.querySelectorAll("#inventoryTable tr");
+ let result=document.getElementById("searchResults");
+
+ result.innerHTML="";
+
+ rows.forEach((row,index)=>{
+
+  if(index===0)return;
+
+  if(row.innerText.toLowerCase().includes(input)){
+   result.innerHTML+= "<p>"+row.innerText+"</p>";
+  }
+
+ });
+
+}
+
+function addItem(){
+
+ let name=prompt("Enter item name:");
+ if(!name)return;
+
+ let stock=prompt("Enter stock quantity:");
+ if(stock===null || stock==="" || isNaN(stock))return;
+
+ let expiry=prompt("Enter expiry date (YYYY-MM-DD):");
+ if(!expiry)return;
+
+ let table=document.getElementById("inventoryTable");
+
+ let row=table.insertRow();
+
+ row.innerHTML=
+ "<td>ML00"+table.rows.length+"</td>"+
+ "<td>"+name+"</td>"+
+ "<td>Medical</td>"+
+ "<td>"+stock+"</td>"+
+ "<td>"+expiry+"</td>"+
+ "<td>Medical</td>"+
+ "<td>"+(Number(stock)<=20?"Low Stock":"Available")+"</td>";
+
+ notify("New inventory item added");
+}
+
+function addTransaction(){
+
+ let name=prompt("Enter item name:");
+ if(!name)return;
+
+ let quantity=prompt("Enter quantity:");
+ if(quantity===null || quantity==="" || isNaN(quantity))return;
+
+ let type=prompt("Enter type: Incoming or Outgoing");
+ if(!type)return;
+
+ let table=document.getElementById("transactionTable");
+ let row=table.insertRow();
+
+ row.innerHTML=
+ "<td>TR00"+table.rows.length+"</td>"+
+ "<td>"+name+"</td>"+
+ "<td>"+quantity+"</td>"+
+ "<td>"+type+"</td>"+
+ "<td>"+new Date().toISOString().slice(0,10)+"</td>";
+
+ notify("Transaction added");
+}
+
+function logout(){
+
+ if(confirm("Are you sure you want to log out?")){
+
+  document.querySelectorAll(".page").forEach(p=>{
+   p.classList.remove("show");
+  });
+
+  document.getElementById("Login").classList.add("show");
+
+  document.querySelectorAll(".sidebar button").forEach(b=>{
+   b.classList.remove("active");
+  });
+
+  notify("Please login to continue");
+ }
+}
+
+function login(){
+
+ let user=document.getElementById("username").value;
+ let pass=document.getElementById("password").value;
+
+ if(user!=="" && pass!==""){
+
+  showPage("Dashboard",
+  document.querySelector(".sidebar button:nth-child(3)"));
+
+  notify("Welcome back, "+user);
+
+ }else{
+  alert("Please enter your username and password");
+ }
+}
+
+</script>
+
+</body>
+</html>
